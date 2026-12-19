@@ -6,6 +6,18 @@
 - **Labels:** `GENUINE`, `SUSPICIOUS`, `HIGH_RISK`, `INSUFFICIENT_INFORMATION`.
 - **Format:** JSONL with `instruction`, `input`, `output` (`classification`, `risk_factors`, `explanation`, `recommendation`), `language`, `category`, `label`, `source`.
 
+## Adaption Dataset Improvement (Real Before vs. After)
+
+| Metric | Original (`Invented`) | Augmented (`Adaptive Data`) | Change |
+|---|---:|---:|---:|
+| Dataset ID | `d977906a-7be7-441a-ac54-2304d5f8ec7c` | `f51297c7-19cf-410c-872c-9f70e2fc4a1a` | — |
+| Total rows | `1,000` | `20,000` | **`20× (+19,000)`** |
+| Avg prompt length (Adaption `Measure`) | `75 words` | `194 words` | **`+158.7%`** |
+| Avg completion length (Adaption `Measure`) | `131 words` | `523 words` | **`+299.2%`** |
+| Domains | Career-workplace (60%), HR (24%), Technology (16%) | Career-workplace (60%), HR (24%), Technology (16%) | Preserved |
+| Subdomains | Talent Acquisition, Cybersecurity, Job Search | Talent Acquisition, Cybersecurity, Job Search | Preserved |
+| Languages | English, Tamil, Hindi | English, Tamil, Hindi | Preserved |
+
 ## Adaption Invented Dataset (Real Run)
 - **Name:** `indian_job_fraud_detection`
 - **Dataset ID:** `d977906a-7be7-441a-ac54-2304d5f8ec7c`

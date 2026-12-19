@@ -11,6 +11,15 @@ Built for the **Adaption Adaptive Intelligence Challenge** with a clean integrat
 - **Kaggle Dataset:** https://www.kaggle.com/datasets/venkata1045301/jobshield-ai-indian-recruitment-fraud-dataset
 - **Hugging Face Model:** https://huggingface.co/Venkat456/JobShield-AI-Indian-Recruitment-Assistant *(training in progress via Adaption AutoScientist: `google/gemma-3-4b-pt` LoRA run)*
 
+## Real Adaption Dataset Improvement (`Measure` Dashboard)
+
+| Metric | Original (`Invented`) | Augmented (`Adaptive Data`) | Change |
+|---|---:|---:|---:|
+| Rows | `1,000` | `20,000` | **`+19,000 (20×)`** |
+| Avg prompt length | `75 words` | `194 words` | **`+158.7%`** |
+| Avg completion length | `131 words` | `523 words` | **`+299.2%`** |
+| Languages | English, Tamil, Hindi | English, Tamil, Hindi | Preserved |
+
 ---
 
 ## Important Integrity Notice
