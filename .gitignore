@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Data / local DB
+data/*.db
+data/*.sqlite*
+
+# Model weights & caches
+models_cache/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing / logs
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
