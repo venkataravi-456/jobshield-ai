@@ -132,6 +132,6 @@ Evaluated on the same unseen held-out test set (`test_dataset.jsonl`, `[REPLACE 
 > **Model Improvement:** On the same held-out test set (`[TEST COUNT]` rows), Macro F1 improved from `[BASELINE]` to `[FINE_TUNED]` (`[DELTA]`).
 >
 > **Links:**
-> - GitHub: `[REPLACE URL]`
-> - Kaggle Dataset: `[REPLACE URL]`
-> - Hugging Face Model: `[REPLACE URL]`
+> - GitHub: https://github.com/venkataravi-456/jobshield-ai
+> - Kaggle Dataset: https://www.kaggle.com/datasets/venkata1045301/jobshield-ai-indian-recruitment-fraud-dataset
+> - Hugging Face Model: https://huggingface.co/Venkat456/JobShield-AI-Indian-Recruitment-Assistant
