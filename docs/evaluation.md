@@ -11,14 +11,25 @@ JobShield AI evaluates both the **baseline** and the **Adaption fine-tuned model
 
 ## Results Table (Actual Results Only)
 
-> Do **not** fill this table manually with estimated or invented numbers. Run `python training/baseline_evaluation.py` and `python training/evaluate_model.py --model-path <model>` and paste the output of `python training/training_report.py`.
+### Adaption AutoScientist Dashboard Evaluation (COMPLETED)
+- **Trained model:** `adaption_gemma_3_4b_pt_indian_job_fraud_detecti_eb3ee7d5`
+- **Dataset:** `indian_job_fraud_detection (augmented)` (`20,000` rows)
+
+| Metric | Base (`google/gemma-3-4b-pt`) | Adapted (`AutoScientist` LoRA) | Dashboard Gain |
+|---|---:|---:|---:|
+| **AutoScientist Win Rate (on dataset)** | **26** | **75** | **`Gain: 74.5%`** |
+
+*(Exact values shown on the Adaption AutoScientist dashboard.)*
+
+### Local Held-Out Classification Evaluation (`test_dataset.jsonl`)
+> Run `python training/baseline_evaluation.py --base-model google/gemma-3-4b-pt` and `python training/evaluate_model.py --model-path <exported-model>` once weights are exported from Adaption. Never invent numbers.
 
 | Metric | Baseline | Fine-Tuned (Adaption) | Delta |
 |---|---:|---:|---:|
-| Accuracy | Pending | Pending | — |
-| Macro Precision | Pending | Pending | — |
-| Macro Recall | Pending | Pending | — |
-| Macro F1 | Pending | Pending | — |
+| Accuracy | Pending weight export | Pending weight export | — |
+| Macro Precision | Pending weight export | Pending weight export | — |
+| Macro Recall | Pending weight export | Pending weight export | — |
+| Macro F1 | Pending weight export | Pending weight export | — |
 
 ## Reproducible Commands
 ```powershell

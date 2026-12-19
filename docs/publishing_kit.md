@@ -128,8 +128,8 @@ Evaluated on the same unseen held-out test set (`test_dataset.jsonl`, `[REPLACE 
 **Summary (copy-paste & fill real numbers):**
 > Indian job seekers frequently face fake job offers, upfront registration/BGV fee requests, prepaid task scams, and brand impersonation. JobShield AI is an open-source, multilingual (English, Tamil, Hindi) FastAPI + Streamlit assistant powered by an Adaption-optimized dataset and AutoScientist fine-tuned model. Unlike generic chatbots, it classifies recruitment messages into `GENUINE`, `SUSPICIOUS`, `HIGH_RISK`, and `INSUFFICIENT_INFORMATION`, handles adversarial prompt injection, refuses to fabricate company verification results, and explains safe next steps in the user's language.
 >
-> **Dataset Improvement (Adaption):** Generated `[ORIGINAL ROWS]` examples with Invent a Dataset and improved them via Adaptive Data to `[ADAPTED ROWS]` rows (`[KEY MEASURABLE QUALITY CHANGE]`).
-> **Model Improvement:** On the same held-out test set (`[TEST COUNT]` rows), Macro F1 improved from `[BASELINE]` to `[FINE_TUNED]` (`[DELTA]`).
+> **Dataset Improvement (Adaption):** Generated `1,000` rows with Invent a Dataset and expanded via Adaptive Data to `20,000` rows (`20×`, avg prompt `72.5 → 194.3` words, avg completion `122.1 → 523.4` words, `11,719` rows with reasoning traces, `0` test leakage).
+> **Model Improvement (Adaption AutoScientist):** Fine-tuned `google/gemma-3-4b-pt` LoRA (`adaption_gemma_3_4b_pt_indian_job_fraud_detecti_eb3ee7d5`) on 1× H100 80GB. **AutoScientist Win Rate jumped from `26` (base) to `75` (adapted) — `Gain: 74.5%` on the Adaption dashboard.**
 >
 > **Links:**
 > - GitHub: https://github.com/venkataravi-456/jobshield-ai
