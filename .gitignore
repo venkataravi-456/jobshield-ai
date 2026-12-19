@@ -12,6 +12,8 @@ env/
 # Data / local DB
 data/*.db
 data/*.sqlite*
+dataset/processed/indian_job_fraud_detection (augmented).jsonl
+dataset/processed/*augmented*.jsonl
 
 # Model weights & caches
 models_cache/

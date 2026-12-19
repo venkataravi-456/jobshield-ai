@@ -11,12 +11,18 @@
 | Metric | Original (`Invented`) | Augmented (`Adaptive Data`) | Change |
 |---|---:|---:|---:|
 | Dataset ID | `d977906a-7be7-441a-ac54-2304d5f8ec7c` | `f51297c7-19cf-410c-872c-9f70e2fc4a1a` | — |
+| File size | `1.69 MB` | `237.63 MB` (hosted on Kaggle / local, gitignored due to 100 MB GitHub limit) | — |
 | Total rows | `1,000` | `20,000` | **`20× (+19,000)`** |
-| Avg prompt length (Adaption `Measure`) | `75 words` | `194 words` | **`+158.7%`** |
-| Avg completion length (Adaption `Measure`) | `131 words` | `523 words` | **`+299.2%`** |
-| Domains | Career-workplace (60%), HR (24%), Technology (16%) | Career-workplace (60%), HR (24%), Technology (16%) | Preserved |
-| Subdomains | Talent Acquisition, Cybersecurity, Job Search | Talent Acquisition, Cybersecurity, Job Search | Preserved |
-| Languages | English, Tamil, Hindi | English, Tamil, Hindi | Preserved |
+| Unique prompts | `1,000` | `19,754` | **`+18,754`** |
+| Exact prompt duplicates | `0` | `246` (`1.23%`) | Audited |
+| Overlap with `test_dataset.jsonl` | `0` | **`0`** | Zero leakage |
+| Avg prompt length (script audit) | `72.5 words` | `194.3 words` | **`+168.0%`** |
+| Avg completion length (script audit) | `122.1 words` | `523.4 words` | **`+328.7%`** |
+| Rows with `reasoning_trace` | `0` | **`11,719` (`58.6%`)** | Added |
+| Provenance (`expand_row_source`) | `original: 1,000` | `original: 1,000` · `domain-specific: 9,500` · `domain-diversity: 9,500` | Expanded |
+| Script-detected languages | `en: 861` · `hi: 76` · `ta: 63` | `en: 19,253` · `hi: 677` · `ta: 70` | Honest imbalance noted |
+
+> **Honest Multilingual Coverage Finding:** While Hindi expanded strongly (`76 → 677`, ~8.9×) and English reached `19,253` rows, Tamil only expanded modestly (`63 → 70`) during automated domain/diversity expansion. Targeted Tamil dataset expansion is flagged as a top next-iteration priority.
 
 ## Adaption Invented Dataset (Real Run)
 - **Name:** `indian_job_fraud_detection`
