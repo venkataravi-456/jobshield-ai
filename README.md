@@ -9,7 +9,7 @@ Built for the **Adaption Adaptive Intelligence Challenge** with a clean integrat
 
 - **GitHub:** https://github.com/venkataravi-456/jobshield-ai
 - **Kaggle Dataset:** https://www.kaggle.com/datasets/venkata1045301/jobshield-ai-indian-recruitment-fraud-dataset
-- **Hugging Face Model:** https://huggingface.co/Venkat456/JobShield-AI-Indian-Recruitment-Assistant *(trained model: `adaption_gemma_3_4b_pt_indian_job_fraud_detecti_eb3ee7d5`)*
+- **Hugging Face Model (Trained Weights, 272 MB):** https://huggingface.co/Venkat456/adaption_indian_job_fraud_detection *(PEFT LoRA adapter: `adapter_model.safetensors` + `training-metrics.png` + `win-rates.png`)*
 
 ## Real Adaption AutoScientist Model Results (`Measure` Dashboard)
 

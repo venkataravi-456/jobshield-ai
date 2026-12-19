@@ -134,4 +134,4 @@ Evaluated on the same unseen held-out test set (`test_dataset.jsonl`, `[REPLACE 
 > **Links:**
 > - GitHub: https://github.com/venkataravi-456/jobshield-ai
 > - Kaggle Dataset: https://www.kaggle.com/datasets/venkata1045301/jobshield-ai-indian-recruitment-fraud-dataset
-> - Hugging Face Model: https://huggingface.co/Venkat456/JobShield-AI-Indian-Recruitment-Assistant
+> - Hugging Face Model: https://huggingface.co/Venkat456/adaption_indian_job_fraud_detection

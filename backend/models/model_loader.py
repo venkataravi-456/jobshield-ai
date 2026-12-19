@@ -80,12 +80,26 @@ class ModelLoader:
             )
             token = self.settings.hf_token or None
             tokenizer = AutoTokenizer.from_pretrained(target, token=token)
-            model = AutoModelForCausalLM.from_pretrained(
-                target,
-                token=token,
-                torch_dtype=torch.float16 if device == "cuda" else torch.float32,
-                device_map="auto" if device == "cuda" else None,
+            local_adapter_cfg = Path(target) / "adapter_config.json" if Path(target).exists() else None
+            is_peft_adapter = bool(local_adapter_cfg and local_adapter_cfg.exists()) or (
+                not Path(target).exists() and "adaption_" in target
             )
+            if is_peft_adapter:
+                from peft import AutoPeftModelForCausalLM  # type: ignore
+
+                model = AutoPeftModelForCausalLM.from_pretrained(
+                    target,
+                    token=token,
+                    torch_dtype=torch.float16 if device == "cuda" else torch.float32,
+                    device_map="auto" if device == "cuda" else None,
+                )
+            else:
+                model = AutoModelForCausalLM.from_pretrained(
+                    target,
+                    token=token,
+                    torch_dtype=torch.float16 if device == "cuda" else torch.float32,
+                    device_map="auto" if device == "cuda" else None,
+                )
             if device == "cpu":
                 model.to("cpu")
             model.eval()
