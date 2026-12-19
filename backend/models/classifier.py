@@ -44,13 +44,44 @@ class ClassificationResult:
 
 
 def _extract_json_object(raw: str) -> Optional[dict]:
-    match = re.search(r"\{.*\}", raw, re.S)
-    if not match:
+    """Parse fine-tuned model output from JSON, fenced JSON, or structured key-value/Markdown."""
+    text = (raw or "").strip()
+    if not text:
         return None
-    try:
-        return json.loads(match.group(0))
-    except json.JSONDecodeError:
+    # 1. Raw or embedded JSON
+    match = re.search(r"\{.*\}", text, re.S)
+    if match:
+        try:
+            obj = json.loads(match.group(0))
+            if isinstance(obj, dict) and obj.get("classification"):
+                return obj
+        except json.JSONDecodeError:
+            pass
+    # 2. Structured Markdown / key-value fallback (matches Adaption Invented format)
+    header_re = re.compile(
+        r"(?im)^\s*(?:\*\*\s*)?(classification|risk[_\s]+factors?|risk[_\s]+indicators?|explanation|recommendation|recommended[_\s]+action)(?:\s*\*\*)?\s*:\s*(?:\*\*\s*)?"
+    )
+    matches = list(header_re.finditer(text))
+    if not matches:
         return None
+    sections: dict = {}
+    for idx, m in enumerate(matches):
+        key = m.group(1).lower()
+        start = m.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        val = text[start:end].strip()
+        if "class" in key:
+            lbl_m = re.search(r"\b(GENUINE|SUSPICIOUS|HIGH_RISK|INSUFFICIENT_INFORMATION)\b", val, re.I)
+            if lbl_m:
+                sections["classification"] = lbl_m.group(1).upper()
+        elif "risk" in key:
+            lines = [re.sub(r"^(?:[-*•]|\d+[.)])\s*", "", ln).strip() for ln in val.splitlines() if ln.strip()]
+            sections["risk_factors"] = lines if len(lines) > 1 else [x.strip() for x in val.split(",") if x.strip()]
+        elif "expl" in key:
+            sections["explanation"] = val
+        elif "rec" in key:
+            sections["recommendation"] = val
+    return sections if sections.get("classification") else None
 
 
 class RecruitmentClassifier:

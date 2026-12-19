@@ -91,10 +91,11 @@ tags:
 Fine-tuned open-weight model trained via **Adaption AutoScientist** on the Adaption-optimized multilingual Indian recruitment dataset (`JobShield AI`).
 
 ## Base Model & Training
-- **Base model:** `[REPLACE WITH BASE MODEL ID]`
-- **Training platform:** Adaption AutoScientist (instruction fine-tuning)
-- **Dataset:** `[REPLACE WITH KAGGLE DATASET URL]`
-- **Source code:** `[REPLACE WITH GITHUB REPO URL]`
+- **Base model:** `google/gemma-3-4b-pt` (4B, LoRA `r=16`, `alpha=32`, `lr=1e-5`, cosine, `n_epochs=1`)
+- **Training platform:** Adaption AutoScientist (1× NVIDIA H100 80GB, SFT, `train_on_inputs=false`)
+- **Training data:** 1,000 invented rows (`indian_job_fraud_detection`) + 9,500 domain expansion + 9,500 diversity expansion (20,000 datapoints)
+- **Dataset:** https://www.kaggle.com/datasets/venkata1045301/jobshield-ai-indian-recruitment-fraud-dataset
+- **Source code:** https://github.com/venkataravi-456/jobshield-ai
 
 ## Supported Languages & Labels
 - **Languages:** English (`en`), Tamil (`ta`), Hindi (`hi`)

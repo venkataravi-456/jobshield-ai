@@ -1,8 +1,14 @@
 # Model Card — JobShield AI
 
 ## Model Status
-- **Current repository state:** No fine-tuned model weights are committed yet. The application runs in **explicit Demo Mode** (`demo_rule_based`) powered by `backend/services/risk_engine.py`.
-- **Planned trained model:** An open-weight instruction model fine-tuned with **Adaption AutoScientist** on the Adaption-optimized multilingual dataset (`dataset/processed/adapted_dataset.jsonl`) and published to Hugging Face as `JobShield-AI-Indian-Recruitment-Assistant`.
+- **Local app state:** Currently running in **explicit Demo Mode** (`demo_rule_based`) powered by `backend/services/risk_engine.py` until the trained checkpoint is downloaded/connected.
+- **Adaption AutoScientist run (launched / training in progress):**
+  - **Base model:** `google/gemma-3-4b-pt` (4B parameters, instruction SFT)
+  - **Algorithm:** LoRA (`r=16`, `alpha=32`, `dropout=0`, trainable modules: `k_proj, up_proj, o_proj, q_proj, down_proj, v_proj, gate_proj`)
+  - **Optimization:** `lr=1e-5`, `cosine` scheduler (`min_lr_ratio=0.1`, `warmup_ratio=0.1`), `n_epochs=1`, `max_grad_norm=1`, `train_on_inputs=false`, `n_evals=5`
+  - **Training data:** `indian_job_fraud_detection` (`1,000` invented rows + `9,500` domain expansion + `9,500` diversity expansion = `20,000` total datapoints)
+  - **Compute:** 1× NVIDIA H100 80GB (training + eval)
+  - **Evaluation metrics:** Pending run completion — **no fabricated metrics recorded**.
 
 ## Intended Use
 - Analyze job descriptions, recruitment emails, and offer letters for observable risk indicators.
